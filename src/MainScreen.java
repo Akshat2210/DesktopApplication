@@ -128,7 +128,7 @@ public String getDatabasename(){
             }
         });
     }
-    String url="jdbc:mysql://gurukripa.cvnekrmf4svl.eu-north-1.rds.amazonaws.com:3306/";
+    String url="";
 
     void signup(){
         user = USER.getText();
@@ -137,9 +137,11 @@ public String getDatabasename(){
         System.out.print(databasename);
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
+            url="jdbc:mysql://localhost:3306";
             con = DriverManager.getConnection(
                     url, user, pass);
             stmt = con.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_READ_ONLY);
+
             USER.setText("");
             PASS.setText("");
         } catch (ClassNotFoundException ex) {
