@@ -3,8 +3,9 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class StockManager extends JFrame {
-    private JButton chackStocksButton;
+    private JButton dwarkaButton;
     private JButton addNewOrderButton;
+    private JButton copperButton;
 
     public StockManager() {
         addNewOrderButton.addActionListener(new ActionListener() {
