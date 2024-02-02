@@ -26,18 +26,7 @@ public class SignUp extends JFrame {
         SignUp obj = this;
         setLocation(500,500);
         setContentPane(panel);
-        try {
-            MainScreen.stmt.execute("use userauth;");
-            ResultSet rs = MainScreen.stmt.executeQuery("select distinct auth from users;");
-            auth.addItem("select authority");
-            while (rs.next()){
-               auth.addItem(rs.getString("auth"));
-            }
 
-        } catch (ArithmeticException ex) {
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-        }
         signUpButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -58,14 +47,12 @@ public class SignUp extends JFrame {
                     MainScreen.stmt.executeUpdate("create user " + user.getText() + "@'%' identified by" + "'" + password.getText() + "';");
                     MainScreen.stmt.executeUpdate("Grant all privileges on " + user.getText() + ".* to " + user.getText() + ";");
 
-                    MainScreen.stmt.execute("use userauth;");
-                    MainScreen.stmt.executeUpdate("insert into users values('"+user.getText()+"','"+auth.getSelectedItem().toString()+"');");
-                    Tester t = new Tester();
+                      Tester t = new Tester();
                     //CREATE USER akshat IDENTIFIED BY 'your_password';
                     //GRANT ALL PRIVILEGES ON askhat.* TO akshat;
 
                     MainScreen.stmt.execute("use "+user.getText());
-                    String dump = t.readFile("E:\\Akshat\\PROGRAMMING\\JAVA\\ManagementProject\\src\\structure.sql");
+                    String dump = t.readFile("src\\structure.sql");
                     String[] queries = dump.split(";");
                     for (String query : queries) {
                         MainScreen.stmt.execute(query+";");

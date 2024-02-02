@@ -1,0 +1,19 @@
+<component name="libraryTable">
+  <library name="java">
+    <CLASSES />
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/Downloads/google-oauth-java-client-main.zip!/google-oauth-java-client-main/google-oauth-client-appengine/src/main/java" />
+      <root url="jar://$USER_HOME$/Downloads/google-oauth-java-client-main.zip!/google-oauth-java-client-main/google-oauth-client-appengine/src/test/java" />
+      <root url="jar://$USER_HOME$/Downloads/google-oauth-java-client-main.zip!/google-oauth-java-client-main/google-oauth-client-java6/src/main/java" />
+      <root url="jar://$USER_HOME$/Downloads/google-oauth-java-client-main.zip!/google-oauth-java-client-main/google-oauth-client-java6/src/test/java" />
+      <root url="jar://$USER_HOME$/Downloads/google-oauth-java-client-main.zip!/google-oauth-java-client-main/google-oauth-client-jetty/src/main/java" />
+      <root url="jar://$USER_HOME$/Downloads/google-oauth-java-client-main.zip!/google-oauth-java-client-main/google-oauth-client-jetty/src/test/java" />
+      <root url="jar://$USER_HOME$/Downloads/google-oauth-java-client-main.zip!/google-oauth-java-client-main/google-oauth-client-servlet/src/main/java" />
+      <root url="jar://$USER_HOME$/Downloads/google-oauth-java-client-main.zip!/google-oauth-java-client-main/google-oauth-client/src/main/java" />
+      <root url="jar://$USER_HOME$/Downloads/google-oauth-java-client-main.zip!/google-oauth-java-client-main/google-oauth-client/src/test/java" />
+      <root url="jar://$USER_HOME$/Downloads/google-oauth-java-client-main.zip!/google-oauth-java-client-main/samples/dailymotion-cmdline-sample/src/main/java" />
+      <root url="jar://$USER_HOME$/Downloads/google-oauth-java-client-main.zip!/google-oauth-java-client-main/samples/keycloak-pkce-cmdline-sample/src/main/java" />
+    </SOURCES>
+  </library>
+</component>
