@@ -100,20 +100,20 @@
           <text value="non-monetary transaction"/>
         </properties>
       </component>
-      <component id="bee6a" class="javax.swing.JRadioButton" binding="जावकRadioButton" default-binding="true">
+      <component id="bee6a" class="javax.swing.JRadioButton" binding="pay">
         <constraints>
           <grid row="8" column="3" row-span="1" col-span="3" vsize-policy="0" hsize-policy="3" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties>
-          <text value="जावक"/>
+          <text value="pay"/>
         </properties>
       </component>
-      <component id="cded6" class="javax.swing.JRadioButton" binding="आवकRadioButton" default-binding="true">
+      <component id="cded6" class="javax.swing.JRadioButton" binding="Receive">
         <constraints>
-          <grid row="8" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+          <grid row="8" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="8" fill="0" indent="2" use-parent-layout="false"/>
         </constraints>
         <properties>
-          <text value="आवक"/>
+          <text value="recieved"/>
         </properties>
       </component>
       <component id="40800" class="javax.swing.JButton" binding="UNDOButton" default-binding="true">

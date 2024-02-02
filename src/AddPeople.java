@@ -53,6 +53,11 @@ comboBox1.setModel(m);
                     }
                     MainScreen.accounts.refreshButton.doClick();
                     MainScreen.transaction.makePeopleList();
+                    MainScreen.accountOf.setVisible(true);
+                    MainScreen.transaction.setVisible(true);
+
+
+
                 } catch (SQLException ex) {
                     ex.printStackTrace();
                 }

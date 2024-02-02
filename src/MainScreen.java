@@ -60,6 +60,7 @@ public String getDatabasename(){
 
     MainScreen(boolean beta) {
         betaModeCheckBox.setSelected(beta);
+
         if(betaModeCheckBox.isSelected()) url="jdbc:mysql://gurukripa.cvnekrmf4svl.eu-north-1.rds.amazonaws.com:3306/";
         else url="jdbc:mysql://localhost/";
         setVisible(true);

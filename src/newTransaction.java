@@ -12,8 +12,8 @@ public class newTransaction extends JFrame {
     private JButton registerButton;
     private JComboBox nameB;
     private JTextField amountT;
-    private JRadioButton आवकRadioButton;
-    private JRadioButton जावकRadioButton;
+    private JRadioButton Receive;
+    private JRadioButton pay;
     private JTextField remark;
     private JTextField medium;
     private JPanel panel1;
@@ -97,10 +97,10 @@ public class newTransaction extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 try {
                     String R_G = "";
-                    if (आवकRadioButton.isSelected()) {
+                    if (Receive.isSelected()) {
                         R_G = "R";
 
-                    } else if (जावकRadioButton.isSelected()) {
+                    } else if (pay.isSelected()) {
                         R_G = "G";
                     } else {
                         JOptionPane.showMessageDialog(panel1, "Please select avak or javak", "error", JOptionPane.ERROR_MESSAGE);
@@ -122,7 +122,6 @@ public class newTransaction extends JFrame {
                     MainScreen.accountOf.table1.setRowSelectionInterval(lastRow, lastRow);
                     lastRow = MainScreen.accountOf.table2.getRowCount() - 1;
                     MainScreen.accountOf.table2.setRowSelectionInterval(lastRow, lastRow);
-
                     MainScreen.accountOf.refresh();
                     MainScreen.stmt.executeUpdate("set @balance=0;");
                     if(!material.isSelected()) {
@@ -204,9 +203,9 @@ public class newTransaction extends JFrame {
 
                         System.out.print("\nhi "+date.toString());// Set the appropriate radio button based on the value of R_G
                         if (R_G.equals("R")) {
-                            आवकRadioButton.setSelected(true);
+                            Receive.setSelected(true);
                         } else {
-                            जावकRadioButton.setSelected(true);
+                            pay.setSelected(true);
                         }
                         if(incash){
                             material.setSelected(false);
@@ -222,7 +221,8 @@ public class newTransaction extends JFrame {
                     MainScreen.stmt.executeUpdate("DELETE FROM accounts WHERE id = (SELECT max_id FROM (SELECT MAX(id) AS max_id FROM accounts) AS subquery);\n");
                 } catch (SQLException ex) {
                     ex.printStackTrace();
-                }                    MainScreen.accountOf.refresh();
+                }                    
+                MainScreen.accountOf.refresh();
 
             }
         });
@@ -257,14 +257,14 @@ public class newTransaction extends JFrame {
     }
 
     public void setआवकRadioButton() {
-        आवकRadioButton.setSelected(true);
+        Receive.setSelected(true);
     }
     public void setNonMonetary(boolean a){
         material.setSelected(a);
     }
 
     public void setजावकRadioButton() {
-        जावकRadioButton.setSelected(true);
+        pay.setSelected(true);
     }
 
     public void setDateB(String date) {
@@ -279,10 +279,10 @@ public void edit(){
         try{
             String query;
             String R_G = "";
-            if (आवकRadioButton.isSelected()) {
+            if (Receive.isSelected()) {
                 R_G = "R";
 
-            } else if (जावकRadioButton.isSelected()) {
+            } else if (pay.isSelected()) {
                 R_G = "G";
             } else {
                 JOptionPane.showMessageDialog(panel1, "Please select avak or javak", "error", JOptionPane.ERROR_MESSAGE);
@@ -290,7 +290,7 @@ public void edit(){
             String value;
             int ID=MainScreen.accountOf.getTransactionID();
             int incashValue = material.isSelected() ? 0 : 1;
-            String rGValue = आवकRadioButton.isSelected() ? "R" : "G";
+            String rGValue = Receive.isSelected() ? "R" : "G";
 
             value = amountT.getText();
             query = "UPDATE accounts SET AMOUNT = " + value + " WHERE ID = " + ID;
