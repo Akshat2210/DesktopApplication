@@ -30,6 +30,44 @@ public class AccountOf extends JFrame {
 
 
     public AccountOf(String nam) {
+
+        addWindowListener(new WindowListener() {
+            @Override
+            public void windowOpened(WindowEvent e) {
+
+            }
+
+            @Override
+            public void windowClosing(WindowEvent e) {
+                JOptionPane.showMessageDialog(null,"now we will exit");
+                System.exit(0);
+            }
+
+            @Override
+            public void windowClosed(WindowEvent e) {
+
+            }
+
+            @Override
+            public void windowIconified(WindowEvent e) {
+
+            }
+
+            @Override
+            public void windowDeiconified(WindowEvent e) {
+
+            }
+
+            @Override
+            public void windowActivated(WindowEvent e) {
+
+            }
+
+            @Override
+            public void windowDeactivated(WindowEvent e) {
+
+            }
+        });
         this.title = nam;
         balance.setEnabled(false);
         setSize(MainScreen.fullx, MainScreen.fully);
@@ -141,7 +179,8 @@ public class AccountOf extends JFrame {
 
             }
         });
-
+    table1.setEnabled(false);
+    table2.setEnabled(false);
         REFRESHButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {

@@ -24,9 +24,14 @@ public class LoggedIn extends JFrame {
 
     public void init() {
         MainScreen.accounts = new Accounts();
+        MainScreen.accounts.addWindowListener(MainScreen.windowListener);
         MainScreen.transaction = new newTransaction();
+        MainScreen.transaction.addWindowListener(MainScreen.windowListener);
         MainScreen.addPeople = new AddPeople();
+        MainScreen.addPeople.addWindowListener(MainScreen.windowListener);
         MainScreen.order = new Order();
+        MainScreen.order.addWindowListener(MainScreen.windowListener);
+
 
     }
 
