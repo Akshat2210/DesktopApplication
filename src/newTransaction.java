@@ -12,8 +12,8 @@ public class newTransaction extends JFrame {
     private JButton registerButton;
     private JComboBox nameB;
     private JTextField amountT;
-    private JRadioButton आवकRadioButton;
-    private JRadioButton जावकRadioButton;
+    private JRadioButton receivedButton;
+    private JRadioButton paidButton;
     private JTextField remark;
     private JTextField medium;
     private JPanel panel1;
@@ -97,10 +97,10 @@ public class newTransaction extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 try {
                     String R_G = "";
-                    if (आवकRadioButton.isSelected()) {
+                    if (receivedButton.isSelected()) {
                         R_G = "R";
 
-                    } else if (जावकRadioButton.isSelected()) {
+                    } else if (paidButton.isSelected()) {
                         R_G = "G";
                     } else {
                         JOptionPane.showMessageDialog(panel1, "Please select avak or javak", "error", JOptionPane.ERROR_MESSAGE);
@@ -117,12 +117,14 @@ public class newTransaction extends JFrame {
                     amountT.setText("");
                     medium.setText("");
                     remark.setText("");
-                    nameB.transferFocus();
-                    int lastRow = MainScreen.accountOf.table1.getRowCount() - 1;
-                    MainScreen.accountOf.table1.setRowSelectionInterval(lastRow, lastRow);
-                    lastRow = MainScreen.accountOf.table2.getRowCount() - 1;
-                    MainScreen.accountOf.table2.setRowSelectionInterval(lastRow, lastRow);
+                    nameB.transferFocus();try {
+                        int lastRow = MainScreen.accountOf.table1.getRowCount() - 1;
+                        MainScreen.accountOf.table1.setRowSelectionInterval(lastRow, lastRow);
+                        lastRow = MainScreen.accountOf.table2.getRowCount() - 1;
+                        MainScreen.accountOf.table2.setRowSelectionInterval(lastRow, lastRow);
+                    }catch(IllegalArgumentException ex){
 
+                    }
                     MainScreen.accountOf.refresh();
                     MainScreen.stmt.executeUpdate("set @balance=0;");
                     if(!material.isSelected()) {
@@ -204,9 +206,9 @@ public class newTransaction extends JFrame {
 
                         System.out.print("\nhi "+date.toString());// Set the appropriate radio button based on the value of R_G
                         if (R_G.equals("R")) {
-                            आवकRadioButton.setSelected(true);
+                            receivedButton.setSelected(true);
                         } else {
-                            जावकRadioButton.setSelected(true);
+                            paidButton.setSelected(true);
                         }
                         if(incash){
                             material.setSelected(false);
@@ -257,14 +259,14 @@ public class newTransaction extends JFrame {
     }
 
     public void setआवकRadioButton() {
-        आवकRadioButton.setSelected(true);
+        receivedButton.setSelected(true);
     }
     public void setNonMonetary(boolean a){
         material.setSelected(a);
     }
 
     public void setजावकRadioButton() {
-        जावकRadioButton.setSelected(true);
+        paidButton.setSelected(true);
     }
 
     public void setDateB(String date) {
@@ -279,10 +281,10 @@ public void edit(){
         try{
             String query;
             String R_G = "";
-            if (आवकRadioButton.isSelected()) {
+            if (receivedButton.isSelected()) {
                 R_G = "R";
 
-            } else if (जावकRadioButton.isSelected()) {
+            } else if (paidButton.isSelected()) {
                 R_G = "G";
             } else {
                 JOptionPane.showMessageDialog(panel1, "Please select avak or javak", "error", JOptionPane.ERROR_MESSAGE);
@@ -290,7 +292,7 @@ public void edit(){
             String value;
             int ID=MainScreen.accountOf.getTransactionID();
             int incashValue = material.isSelected() ? 0 : 1;
-            String rGValue = आवकRadioButton.isSelected() ? "R" : "G";
+            String rGValue = receivedButton.isSelected() ? "R" : "G";
 
             value = amountT.getText();
             query = "UPDATE accounts SET AMOUNT = " + value + " WHERE ID = " + ID;

@@ -7,6 +7,7 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Locale;
+import java.util.Objects;
 
 public class AccountOf extends JFrame {
     JTable table1;
@@ -53,14 +54,12 @@ public class AccountOf extends JFrame {
             boolean r_g = true;
             String query = "error";
 
-            if (nam == "cash") {
+            if (Objects.equals(nam, "cash")) {
                 query = MainScreen.n1.getUser().contentEquals("root") ? "select id,date_,name,amount,r_g,remark,medium from accounts where inCash=true order by date_,id;" : "SELECT id, date_, name, amount, r_g, remark, medium FROM accounts WHERE inCash = true AND date_ >= DATE_SUB(CURDATE(), INTERVAL 7 DAY) ORDER BY date_, id;";
-                rs = MainScreen.stmt.executeQuery(query);
-
             } else {
                 query = MainScreen.n1.getUser().contentEquals("root") ? "select id,date_,name,amount,r_g,remark,medium from accounts where name=\"" + nam + "\"  order by date_,id;" : "SELECT id, date_, name, amount, r_g, remark, medium FROM accounts WHERE name=\"" + nam + "\" AND date_ >= DATE_SUB(CURDATE(), INTERVAL 7 DAY) ORDER BY date_, id;";
-                rs = MainScreen.stmt.executeQuery(query);
             }
+            rs = MainScreen.stmt.executeQuery(query);
             setTitle(nam);
             String[] d = new String[7];
             int i = 0;
@@ -147,6 +146,14 @@ public class AccountOf extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 refresh();
+            }
+        });
+        balance.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                balanceMode=!balanceMode;
+                balance.setText(balanceMode?"opening balance":"closing balance");
+
             }
         });
     }
@@ -266,21 +273,31 @@ public class AccountOf extends JFrame {
             e.printStackTrace();
         }
     }
-
+boolean balanceMode=true;//true means opening balance and false means closing balance
     public void showBalance(int id) {
         try {
             String sqlQuery = "";
+            ResultSet r;
             if (title.contentEquals("cash")) {
+                balance.setEnabled(true);
+                if(!balanceMode)
                 sqlQuery = "SELECT balance FROM accounts WHERE id=(" +
                         "SELECT MAX(id) FROM accounts WHERE date_=(" +
-                        "SELECT MAX(date_) FROM accounts WHERE date_<(" +
+                        "SELECT MAX(date_) FROM accounts WHERE date_=(" +
                         "SELECT date_ FROM accounts WHERE id=" + id + ")) AND incash=1);";
+                else {
+                    sqlQuery = "SELECT balance FROM accounts WHERE id=(" +
+                            "SELECT MAX(id) FROM accounts WHERE date_=(" +
+                            "SELECT MAX(date_) FROM accounts WHERE date_<(" +
+                            "SELECT date_ FROM accounts WHERE id=" + id + ")) AND incash=1);";
+                }
             } else {
                 sqlQuery = "select outstandings from people where name ='" + title + "';";
             }
-            ResultSet r = MainScreen.stmt.executeQuery(sqlQuery);
+             r = MainScreen.stmt.executeQuery(sqlQuery);
             while (r.next())
-                balance.setText("balance: " + r.getString(1));
+                balance.setText(balance.getText() +":"+ r.getString(1));
+
         } catch (SQLException e) {
             e.printStackTrace();
         }

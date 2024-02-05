@@ -1,6 +1,8 @@
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.sql.*;
 
 public class MainScreen extends JFrame {
@@ -125,6 +127,21 @@ public String getDatabasename(){
 
                 System.gc();
 
+            }
+        });
+        USER.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyTyped(KeyEvent e) {
+                super.keyTyped(e);
+                if((USER.getText()+e.getKeyChar()).equals("root")){
+                    database.setEnabled(true);
+                    database.setText("");
+                    signUpButton.setEnabled(true);
+                }else{
+                    database.setEnabled(false);
+                    signUpButton.setEnabled(false);
+                    database.setText(USER.getText()+e.getKeyChar());
+                }
             }
         });
     }

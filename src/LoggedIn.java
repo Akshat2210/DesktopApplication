@@ -95,18 +95,18 @@ public class LoggedIn extends JFrame {
         try {
             MainScreen.stmt.execute("use userAuth");
             ResultSet rs = MainScreen.stmt.executeQuery("select dbnam from dbset;");
-            String fileContent = "";
-            String databaseList = "";
+            StringBuilder fileContent = new StringBuilder();
+            StringBuilder databaseList = new StringBuilder();
             ArrayList<String> a = new ArrayList<>();
             while (rs.next()) {
-                fileContent += "mysqldump -u root -p" + MainScreen.n1.getPass() + " " + rs.getString("dbnam") + ">C:\\Windows\\Temp\\" + rs.getString("dbnam") + "\n";
+                fileContent.append("mysqldump -u root -p").append(MainScreen.n1.getPass()).append(" ").append(rs.getString("dbnam")).append(">C:\\Windows\\Temp\\").append(rs.getString("dbnam")).append("\n");
                 a.add(rs.getString("dbnam"));
-                databaseList += rs.getString("dbnam") + "\n";
+                databaseList.append(rs.getString("dbnam")).append("\n");
             }
-            fileContent += "cls\ncd E:\\Akshat\\PROGRAMMING\\JAVA\\ManagementProject\\src\\" + "\n" + "python E:\\Akshat\\PROGRAMMING\\JAVA\\ManagementProject\\src\\app.py \n";
-            fileContent += "cd C:\\Windows\\Temp\nexit";
-            t.createFile("C:\\Windows\\Temp\\del.bat", fileContent);
-            t.createFile("list", databaseList);
+            fileContent.append("cls\ncd E:\\Akshat\\PROGRAMMING\\JAVA\\ManagementProject\\src\\" + "\n" + "python E:\\Akshat\\PROGRAMMING\\JAVA\\ManagementProject\\src\\app.py \n");
+            fileContent.append("cd C:\\Windows\\Temp\nexit");
+            t.createFile("C:\\Windows\\Temp\\del.bat", fileContent.toString());
+            t.createFile("list", databaseList.toString());
             t.runCommand("C:\\Windows\\Temp\\del.bat");
 
         } catch (SQLException ex) {

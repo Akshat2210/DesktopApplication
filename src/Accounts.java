@@ -70,6 +70,7 @@ else
                         setVisible(false);
                         MainScreen.accountOf.setVisible(true);
                     } finally {
+
                     }
                 }
             }

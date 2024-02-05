@@ -50,6 +50,9 @@ comboBox1.setModel(m);
                     MainScreen.stmt.executeUpdate("insert into people(name,type) values(\""+textField1.getText()+"\",+\""+comboBox1.getSelectedItem().toString()+"\");");
                     if(transac){
                         setVisible(false);
+                        MainScreen.transaction.setVisible(true);
+                        MainScreen.accountOf.setVisible(true);
+                        MainScreen.transaction.setNameB(textField1.getText());
                     }
                     MainScreen.accounts.refreshButton.doClick();
                     MainScreen.transaction.makePeopleList();
