@@ -1,8 +1,5 @@
 import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import java.awt.event.*;
 import java.sql.*;
 
 public class MainScreen extends JFrame {
@@ -17,6 +14,7 @@ public class MainScreen extends JFrame {
     private JButton SUBMITFORMButton;
     private JButton signUpButton;
     private JTextField database;
+    private JButton backUpAndRestoreButton;
     private JCheckBox betaModeCheckBox;
     private boolean verified = false;
     static MainScreen n1;
@@ -35,6 +33,8 @@ public class MainScreen extends JFrame {
 
     }
 
+    static WindowListener windowListener;
+
     public String getUser() {
         return user;
     }
@@ -46,9 +46,11 @@ public class MainScreen extends JFrame {
     public boolean getVerification() {
         return verified;
     }
-public String getDatabasename(){
+
+    public String getDatabasename() {
         return database.getText();
-}
+    }
+
     public static void main(String args[]) {
 
         n1 = new MainScreen(false);
@@ -61,97 +63,118 @@ public String getDatabasename(){
     }
 
     MainScreen(boolean beta) {
-        betaModeCheckBox.setSelected(beta);
-        if(betaModeCheckBox.isSelected()) url="jdbc:mysql://gurukripa.cvnekrmf4svl.eu-north-1.rds.amazonaws.com:3306/";
-        else url="jdbc:mysql://localhost/";
+        windowListener = new WindowListener() {
+            @Override
+            public void windowOpened(WindowEvent e) {
+
+            }
+
+            @Override
+            public void windowClosing(WindowEvent e) {
+                System.exit(0);
+            }
+
+            @Override
+            public void windowClosed(WindowEvent e) {
+
+            }
+
+            @Override
+            public void windowIconified(WindowEvent e) {
+
+            }
+
+            @Override
+            public void windowDeiconified(WindowEvent e) {
+
+            }
+
+            @Override
+            public void windowActivated(WindowEvent e) {
+
+            }
+
+            @Override
+            public void windowDeactivated(WindowEvent e) {
+
+            }
+        };
+
+
+        url = "jdbc:mysql://localhost/";
         setVisible(true);
         add(panel1);
         setSize(MainScreen.fullx, fully);
         loggedIn = new LoggedIn();
-        SUBMITFORMButton.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                user = USER.getText();
-                pass = PASS.getText();
-                MainScreen.loggedIn.backUpAndRestoreButton.setEnabled(MainScreen.n1.getUser().contentEquals("root"));
-
-                databasename = database.getText();
-                System.out.print(databasename);
-                try {
-                    Class.forName("com.mysql.cj.jdbc.Driver");
-                    con = DriverManager.getConnection(
-                            url + databasename, user, pass);
-//here sonoo is database ysqname, root is username and password
-                    stmt = con.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_READ_ONLY);
-                    verified = true;
-                    setVisible(false);
-                    loggedIn.init();
-                    loggedIn.setVisible(true);
-                    USER.setText("");
-                    PASS.setText("");
-                } catch (ClassNotFoundException ex) {
-                    ex.printStackTrace();
-                } catch (SQLException ex) {
-                    ex.printStackTrace();
-                    JOptionPane.showMessageDialog(MainScreen.n1, "You might have entererd wrong password or id");
-                }
-                if (verified) {
-                    LoggedIn();
-                }
-            }
-
-        });
-        PASS.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                SUBMITFORMButton.doClick();
-            }
-        });
         signUpButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-
                 signup();
+                signUpButton.setVisible(false);
             }
         });
-        betaModeCheckBox.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
 
-                boolean b=betaModeCheckBox.isSelected();
-                n1.setVisible(false);
-                n1=null;
-                n1=new MainScreen(b);
-                n1.setVisible(true);
-
-                System.gc();
-
-            }
-        });
         USER.addKeyListener(new KeyAdapter() {
             @Override
             public void keyTyped(KeyEvent e) {
                 super.keyTyped(e);
-                if((USER.getText()+e.getKeyChar()).equals("root")){
+                if ((USER.getText() + e.getKeyChar()).equals("root")) {
                     database.setEnabled(true);
                     database.setText("");
-                    signUpButton.setEnabled(true);
-                }else{
+                    signUpButton.setVisible(true);
+                } else {
                     database.setEnabled(false);
-                    signUpButton.setEnabled(false);
-                    database.setText(USER.getText()+e.getKeyChar());
+                    signUpButton.setVisible(false);
+                    database.setText(USER.getText() + e.getKeyChar());
                 }
             }
         });
-    }
-    String url="jdbc:mysql://gurukripa.cvnekrmf4svl.eu-north-1.rds.amazonaws.com:3306/";
+        PASS.addKeyListener(new KeyAdapter() {
+                                @Override
+                                public void keyPressed(KeyEvent e) {
+                                    super.keyPressed(e);
+                                    super.keyTyped(e);
 
-    void signup(){
+                                    user = USER.getText();
+                                    pass = PASS.getText()+e.getKeyChar();
+                                    if(!database.isEnabled()) {
+                                        MainScreen.loggedIn.backUpAndRestoreButton.setEnabled(MainScreen.n1.getUser().contentEquals("root"));
+                                        databasename = database.getText();
+                                        System.out.print(databasename);
+                                        try {
+                                            Class.forName("com.mysql.cj.jdbc.Driver");
+                                            con = DriverManager.getConnection(
+                                                    url + databasename, user, pass);
+//here sonoo is database ysqname, root is username and password
+                                            stmt = con.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_READ_ONLY);
+                                            verified = true;
+                                            setVisible(false);
+                                            loggedIn.init();
+                                            loggedIn.setVisible(true);
+                                            USER.setText("");
+                                            PASS.setText("");
+                                        } catch (ClassNotFoundException ex) {
+                                            //do nothing
+                                        } catch (SQLException ex) {
+                                            //
+                                        }
+                                        if (verified) {
+                                            LoggedIn();
+                                        }
+                                    }
+                                }
+
+                            }
+        );
+
+    }
+
+    String url = "jdbc:mysql://gurukripa.cvnekrmf4svl.eu-north-1.rds.amazonaws.com:3306/";
+
+    void signup() {
         user = USER.getText();
         pass = PASS.getText();
         databasename = user;
-        System.out.print(databasename);
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
             con = DriverManager.getConnection(
@@ -165,7 +188,7 @@ public String getDatabasename(){
         } catch (SQLException ex) {
             ex.printStackTrace();
             JOptionPane.showMessageDialog(MainScreen.n1, "You might have entererd wrong password or id");
-                return;
+            return;
         }
         setVisible(false);
         new SignUp().setVisible(true);

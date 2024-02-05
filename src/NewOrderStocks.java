@@ -5,6 +5,7 @@ import java.sql.SQLException;
 public class NewOrderStocks extends JFrame{
     private JComboBox nameCombo;
     public NewOrderStocks(){
+        addWindowListener(MainScreen.windowListener);
         try {
             ResultSet rs=MainScreen.stmt.executeQuery("select name from people;");
             while (rs.next()) {

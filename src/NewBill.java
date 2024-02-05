@@ -30,7 +30,7 @@
         int itemNo;
 
         NewBill(int id , String title) {
-
+    addWindowListener(MainScreen.windowListener);
             setContentPane(panels);
             pack();
             setSize(getWidth() + 25, getHeight() + 25);
