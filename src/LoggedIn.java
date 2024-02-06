@@ -64,25 +64,6 @@ public class LoggedIn extends JFrame {
                 setVisible(false);
             }
         });
-        backUpAndRestoreButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-
-                Object[] options = {"Backup", "Restore", "Cancel"};
-
-                int result = JOptionPane.showOptionDialog(null, "Select an option:", "Options",
-                        JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, options[0]);
-
-                if (result == 0) {
-                    backUp();
-                } else if (result == 1) {
-                    restore();
-                } else if (result == 2) {
-                    JOptionPane.showMessageDialog(null, "Cancel selected");
-                }
-
-            }
-        });
 
         stocksButton.addActionListener(new ActionListener() {
             @Override

@@ -63,6 +63,8 @@ public class MainScreen extends JFrame {
     }
 
     MainScreen(boolean beta) {
+        signUpButton.setVisible(false);
+        backUpAndRestoreButton.setVisible(false);
         windowListener = new WindowListener() {
             @Override
             public void windowOpened(WindowEvent e) {
@@ -99,7 +101,7 @@ public class MainScreen extends JFrame {
 
             }
         };
-
+        addWindowListener(windowListener);
 
         url = "jdbc:mysql://localhost/";
         setVisible(true);
@@ -111,6 +113,8 @@ public class MainScreen extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 signup();
                 signUpButton.setVisible(false);
+                backUpAndRestoreButton.setVisible(false);
+
             }
         });
 
@@ -122,13 +126,35 @@ public class MainScreen extends JFrame {
                     database.setEnabled(true);
                     database.setText("");
                     signUpButton.setVisible(true);
+                    backUpAndRestoreButton.setVisible(true);
                 } else {
                     database.setEnabled(false);
                     signUpButton.setVisible(false);
+                    backUpAndRestoreButton.setVisible(false);
                     database.setText(USER.getText() + e.getKeyChar());
                 }
             }
         });
+        backUpAndRestoreButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                Object[] options = {"Backup", "Restore", "Cancel"};
+
+                int result = JOptionPane.showOptionDialog(null, "Select an option:", "Options",
+                        JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, options[0]);
+
+                if (result == 0) {
+                    loggedIn.backUp();
+                } else if (result == 1) {
+                    loggedIn.restore();
+                } else if (result == 2) {
+                    JOptionPane.showMessageDialog(null, "Cancel selected");
+                }
+
+            }
+        });
+
         PASS.addKeyListener(new KeyAdapter() {
                                 @Override
                                 public void keyPressed(KeyEvent e) {
@@ -136,11 +162,10 @@ public class MainScreen extends JFrame {
                                     super.keyTyped(e);
 
                                     user = USER.getText();
-                                    pass = PASS.getText()+e.getKeyChar();
-                                    if(!database.isEnabled()) {
-                                        MainScreen.loggedIn.backUpAndRestoreButton.setEnabled(MainScreen.n1.getUser().contentEquals("root"));
+                                    pass = PASS.getText() + e.getKeyChar();
+                                    if (!database.isEnabled()) {
+//                                        MainScreen.loggedIn.backUpAndRestoreButton.setEnabled(MainScreen.n1.getUser().contentEquals("root"));
                                         databasename = database.getText();
-                                        System.out.print(databasename);
                                         try {
                                             Class.forName("com.mysql.cj.jdbc.Driver");
                                             con = DriverManager.getConnection(

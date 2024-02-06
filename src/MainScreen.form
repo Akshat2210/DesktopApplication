@@ -23,7 +23,7 @@
           </grid>
         </constraints>
         <properties>
-          <text value="user"/>
+          <text value=""/>
         </properties>
       </component>
       <component id="91e93" class="javax.swing.JTextField" binding="PASS">
