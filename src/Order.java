@@ -23,20 +23,8 @@ new Order().setVisible(true);
         newBillButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                String result="0";
-                String title;
-                try {
-                    ResultSet rs= MainScreen.stmt.executeQuery("select max(id) from bills;");
-                    while(rs.next())result=rs.getString(1);
-
-                } catch (SQLException ex) {
-                    ex.printStackTrace();
-                }
-                int id=Integer.parseInt(result);
-                id++;
-                setVisible(false);
-
-                new BillNameIInput(id,0).setVisible(true);
+               new NewBill("test").setVisible(true);
+               setVisible(false);
 
 
             }
@@ -52,7 +40,6 @@ new Order().setVisible(true);
             @Override
             public void actionPerformed(ActionEvent e) {
                 setVisible(false);
-                new BillNameIInput().setVisible(true);
             }
         });
     }
