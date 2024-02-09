@@ -1,6 +1,7 @@
 import javax.swing.*;
 import java.awt.event.*;
 import java.sql.*;
+import java.util.LinkedList;
 
 public class MainScreen extends JFrame {
     private String pass = "";
@@ -38,30 +39,24 @@ public class MainScreen extends JFrame {
     public String getUser() {
         return user;
     }
-
     public void clearPass() {
         pass = "";
     }
-
     public boolean getVerification() {
         return verified;
     }
-
     public String getDatabasename() {
         return database.getText();
     }
-
     public static void main(String args[]) {
 
         n1 = new MainScreen(false);
         n1.setVisible(true);
 
     }
-
     public String getPass() {
         return pass;
     }
-
     MainScreen(boolean beta) {
         signUpButton.setVisible(false);
         backUpAndRestoreButton.setVisible(false);
@@ -167,7 +162,6 @@ public class MainScreen extends JFrame {
 //                                        MainScreen.loggedIn.backUpAndRestoreButton.setEnabled(MainScreen.n1.getUser().contentEquals("root"));
                                         databasename = database.getText();
                                         try {
-                                            Class.forName("com.mysql.cj.jdbc.Driver");
                                             con = DriverManager.getConnection(
                                                     url + databasename, user, pass);
 //here sonoo is database ysqname, root is username and password
@@ -178,10 +172,8 @@ public class MainScreen extends JFrame {
                                             loggedIn.setVisible(true);
                                             USER.setText("");
                                             PASS.setText("");
-                                        } catch (ClassNotFoundException ex) {
-                                            //do nothing
                                         } catch (SQLException ex) {
-                                            //
+                                            ex.printStackTrace();
                                         }
                                         if (verified) {
                                             LoggedIn();
@@ -190,35 +182,74 @@ public class MainScreen extends JFrame {
                                 }
 
                             }
+
         );
+//        try {
+//            n1=this;
+//            user="test";
+//            pass="test";
+//            databasename="test";
+//            Class.forName("com.mysql.cj.jdbc.Driver");
+//            con = DriverManager.getConnection(
+//                    url + databasename, user, pass);
+////here sonoo is database ysqname, root is username and password
+//            stmt = con.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_READ_ONLY);
+//            verified = true;
+//            setVisible(false);
+//            loggedIn.init();
+//            loggedIn.setVisible(true);
+//            USER.setText("");
+//            PASS.setText("");
+//        } catch (ClassNotFoundException ex) {
+//            //do nothing
+//        } catch (SQLException ex) {
+//            //
+//        }
+//        if (verified) {
+//            LoggedIn();
+//        }
 
     }
-
-    String url = "jdbc:mysql://gurukripa.cvnekrmf4svl.eu-north-1.rds.amazonaws.com:3306/";
-
     void signup() {
         user = USER.getText();
         pass = PASS.getText();
         databasename = user;
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
             con = DriverManager.getConnection(
                     url, user, pass);
             stmt = con.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_READ_ONLY);
             USER.setText("");
             PASS.setText("");
-        } catch (ClassNotFoundException ex) {
-            ex.printStackTrace();
-            return;
         } catch (SQLException ex) {
-            ex.printStackTrace();
             JOptionPane.showMessageDialog(MainScreen.n1, "You might have entererd wrong password or id");
             return;
         }
         setVisible(false);
         new SignUp().setVisible(true);
     }
+    static void updateOutstandings(String name,int id){
+        try {
+            ResultSet rs=stmt.executeQuery("select amount from accounts where (name='"+name+"') and (incash=1) and (bill_id is null);");
+            LinkedList<Integer> values=new LinkedList<>();
+            int total=0;
+            while (rs.next())
+            {
+                values.add(rs.getInt("amount" ));
+                total=total+values.getLast();
+            }
 
+            rs=stmt.executeQuery("select id from bills where custname='"+name+"';");
+            LinkedList<Integer> ids=new LinkedList<>();
+            while (rs.next())ids.add(rs.getInt("id"));
+            int idlast=ids.getLast();
+            stmt.executeUpdate("update people set outstandings=outstandings+"+total);
+            stmt.executeUpdate("update accounts set bill_id="+id+" where bill_id is null;");
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    String url = "jdbc:mysql://gurukripa.cvnekrmf4svl.eu-north-1.rds.amazonaws.com:3306/";
 }
 
 

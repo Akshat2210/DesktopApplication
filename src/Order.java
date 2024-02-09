@@ -23,7 +23,7 @@ new Order().setVisible(true);
         newBillButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-               new NewBill().setVisible(true);
+               new NewBill("test").setVisible(true);
                setVisible(false);
 
 
